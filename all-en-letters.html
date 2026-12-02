@@ -1,0 +1,30 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Color World</title>
+<style>
+*{box-sizing:border-box;margin:0}body{min-height:100vh;background:var(--t,#F3E8FC);transition:background .3s;font-family:'Poppins','Nunito','Segoe UI',Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:16px}
+.c{width:100%;max-width:420px;background:#fff;border-radius:28px;padding:20px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.12);border:4px solid var(--m,#7B2FBE);transition:border-color .3s}
+.t{color:var(--m);font-weight:800;font-size:18px;margin-bottom:4px;direction:ltr}
+.s{color:#6b5fa0;font-size:16px;margin-bottom:8px}
+.h{width:56%;max-width:230px;border-radius:50%;border:4px solid var(--m);background:var(--t)}
+.l{font-size:96px;line-height:1.25;color:var(--m);font-weight:800}
+.w{font-size:40px;font-weight:800;color:#2d2350;margin:0 0 12px;min-height:56px}.w span{color:var(--m)}
+button{width:100%;border:0;border-radius:40px;background:var(--m);color:#fff;font-size:24px;font-weight:700;font-family:inherit;padding:16px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.g{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px;direction:ltr}
+.g i{font-style:normal;width:30px;height:30px;border-radius:9px;background:#e9e4f3;color:#fff;font:800 15px/30px 'Noto Sans',sans-serif;text-align:center;transition:background .2s}
+.g i.on{outline:3px solid #2d2350}
+.f{margin-top:14px;color:#8a7fa8;font-size:14px;direction:ltr}
+</style></head><body><div class="c" id="c"><div class="t">Color World</div><div class="s">English Letters</div>
+<img class="h" id="im" src="" alt="" style="visibility:hidden"><div class="l" id="l"></div><div class="w" id="w"></div>
+<button id="b" type="button">▶ Play all letters</button><audio id="a" preload="auto"></audio>
+<div class="g" id="g"></div><div class="f">Color World by MH</div></div>
+<script>
+var I=[{"l": "Aa", "w": "<span>A</span>pple", "img": "img/en-a.jpg", "au": "audio/en-a.mp3"}, {"l": "Bb", "w": "<span>B</span>anana", "img": "img/en-b.jpg", "au": "audio/en-b.mp3"}, {"l": "Cc", "w": "<span>C</span>at", "img": "img/en-c.jpg", "au": "audio/en-c.mp3"}, {"l": "Dd", "w": "<span>D</span>og", "img": "img/en-d.jpg", "au": "audio/en-d.mp3"}, {"l": "Ee", "w": "<span>E</span>lephant", "img": "img/en-e.jpg", "au": "audio/en-e.mp3"}, {"l": "Ff", "w": "<span>F</span>ish", "img": "img/en-f.jpg", "au": "audio/en-f.mp3"}, {"l": "Gg", "w": "<span>G</span>iraffe", "img": "img/en-g.jpg", "au": "audio/en-g.mp3"}, {"l": "Hh", "w": "<span>H</span>orse", "img": "img/en-h.jpg", "au": "audio/en-h.mp3"}, {"l": "Ii", "w": "<span>I</span>ce cream", "img": "img/en-i.jpg", "au": "audio/en-i.mp3"}, {"l": "Jj", "w": "<span>J</span>ellyfish", "img": "img/en-j.jpg", "au": "audio/en-j.mp3"}, {"l": "Kk", "w": "<span>K</span>ite", "img": "img/en-k.jpg", "au": "audio/en-k.mp3"}, {"l": "Ll", "w": "<span>L</span>ion", "img": "img/en-l.jpg", "au": "audio/en-l.mp3"}, {"l": "Mm", "w": "<span>M</span>onkey", "img": "img/en-m.jpg", "au": "audio/en-m.mp3"}, {"l": "Nn", "w": "<span>N</span>est", "img": "img/en-n.jpg", "au": "audio/en-n.mp3"}, {"l": "Oo", "w": "<span>O</span>ctopus", "img": "img/en-o.jpg", "au": "audio/en-o.mp3"}, {"l": "Pp", "w": "<span>P</span>enguin", "img": "img/en-p.jpg", "au": "audio/en-p.mp3"}, {"l": "Qq", "w": "<span>Q</span>uestion", "img": "img/en-q.jpg", "au": "audio/en-q.mp3"}, {"l": "Rr", "w": "<span>R</span>ainbow", "img": "img/en-r.jpg", "au": "audio/en-r.mp3"}, {"l": "Ss", "w": "<span>S</span>un", "img": "img/en-s.jpg", "au": "audio/en-s.mp3"}, {"l": "Tt", "w": "<span>T</span>urtle", "img": "img/en-t.jpg", "au": "audio/en-t.mp3"}, {"l": "Uu", "w": "<span>U</span>mbrella", "img": "img/en-u.jpg", "au": "audio/en-u.mp3"}, {"l": "Vv", "w": "<span>V</span>olcano", "img": "img/en-v.jpg", "au": "audio/en-v.mp3"}, {"l": "Ww", "w": "<span>W</span>hale", "img": "img/en-w.jpg", "au": "audio/en-w.mp3"}, {"l": "Xx", "w": "<span>X</span>ylophone", "img": "img/en-x.jpg", "au": "audio/en-x.mp3"}, {"l": "Yy", "w": "<span>Y</span>o-yo", "img": "img/en-y.jpg", "au": "audio/en-y.mp3"}, {"l": "Zz", "w": "<span>Z</span>ebra", "img": "img/en-z.jpg", "au": "audio/en-z.mp3"}],P=[["#7B2FBE", "#F3E8FC"], ["#E8358A", "#FDE9F2"], ["#F27A1A", "#FFF0E0"], ["#0FA3A3", "#E0F7F7"], ["#2B7BE4", "#E6F0FD"], ["#2DAE5E", "#E4F6EB"], ["#E5493A", "#FDE9E6"], ["#D99A00", "#FFF6D6"]],a=document.getElementById('a'),b=document.getElementById('b'),g=document.getElementById('g'),c=document.getElementById('c'),i=0,run=false;
+window.__ended=[];
+I.forEach(function(x,k){var e=document.createElement('i');e.textContent=x.l.length>2?(k+1):x.l;g.appendChild(e)});
+function col(k){var p=P[k%8];document.body.style.setProperty('--m',p[0]);document.body.style.setProperty('--t',p[1]);document.getElementById('c').style.setProperty('--m',p[0]);document.getElementById('c').style.setProperty('--t',p[1]);document.querySelectorAll('.g i').forEach(function(e,j){e.style.background=j<k?P[j%8][0]:(j==k&&run?p[0]:'#e9e4f3');e.className=j==k&&run?'on':''})}
+function show(k){var x=I[k];var im=document.getElementById('im');im.src=x.img;im.style.visibility='visible';document.getElementById('l').textContent=x.l;document.getElementById('w').innerHTML=x.w;col(k)}
+function play(k){i=k;show(k);a.src=I[k].au;a.currentTime=0;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){run=false;b.textContent='▶ Play all letters'})}
+a.onended=function(){window.__ended.push(i);if(i+1<I.length){setTimeout(function(){if(run)play(i+1)},350)}else{run=false;b.textContent='↻ Play again';document.body.setAttribute('data-done','1');document.querySelectorAll('.g i').forEach(function(e,j){e.style.background=P[j%8][0];e.className=''})}};
+b.onclick=function(){document.body.removeAttribute('data-done');window.__ended=[];run=true;b.textContent='Playing…';play(0)};
+show(0);
+</script></body></html>
